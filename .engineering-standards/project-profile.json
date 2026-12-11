@@ -1,18 +1,27 @@
 {
   "schemaVersion": 1,
   "projectRoot": ".",
-  "stacks": [],
+  "stacks": [
+    "python"
+  ],
   "capabilities": [
-    "always"
+    "always",
+    "python",
+    "local-cli",
+    "external-static-tools",
+    "reporting",
+    "deployment"
   ],
   "modules": [],
-  "stage": "documentation-only planning snapshot",
-  "deploymentStatus": "No executable application or deployment is included in the reviewed scope.",
+  "stage": "0.1.0 early-alpha local static audit implementation",
+  "deploymentStatus": "Local Python build and source CI configuration; no application, database or production deployment.",
   "discovered": {
     "agents": [
       "AGENTS.md"
     ],
-    "skills": [],
+    "skills": [
+      "SKILL.md"
+    ],
     "docs": [
       ".engineering-standards/migration-plan.md",
       ".engineering-standards/reports/onboarding-audit.md",
@@ -39,10 +48,14 @@
       "docs/standards-and-sources.md",
       "docs/testing-and-acceptance.md"
     ],
-    "tests": [],
+    "tests": [
+      "tests/test_audit.py",
+      "tests/test_adapters.py"
+    ],
     "configs": [
-      ".engineering-standards/project-config.yaml",
-      ".engineering-standards/standards-lock.yaml"
+      "pyproject.toml",
+      "requirements-dev.lock",
+      ".github/workflows/ci.yml"
     ]
   },
   "git": {
@@ -56,12 +69,12 @@
   "sourceRepository": {
     "url": "https://github.com/QQ595332727/web-security-audit-skill",
     "branch": "main",
-    "baseCommit": "6637c91a0976d53ee3ad2e7e21c768bc61fe475a",
+    "baseCommit": "f12ad43771540820eddd296b04d4734d98e05883",
     "acquisition": "GitHub MCP snapshot; no local Git checkout"
   },
   "reviewNotes": [
-    "The initial keyword classifier inferred authentication, authorization and async-job capabilities from README planning text.",
-    "Manual scope review supersedes those candidates: no application source, routes, database, runtime configuration or executable tests exist in this milestone.",
-    "Not applicable means absent from this documentation-only scope, not secure in a target Web application."
+    "Source implementation was explicitly requested after the documentation milestone.",
+    "Application authentication, authorization, database and paid operations are audit subjects, not implemented server capabilities in this CLI.",
+    "Only narrow static checks, bounded file/process/report boundaries and explicit review gaps are delivered; no runtime Web security certification."
   ]
 }

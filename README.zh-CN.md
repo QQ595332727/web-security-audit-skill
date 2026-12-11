@@ -2,31 +2,41 @@
 
 [English](README.md) | 简体中文
 
-面向 AI 编程代理、证据驱动、支持全局安装与跨项目复用的 Web 安全审计项目。
+面向 AI 编程代理、证据驱动、可跨项目复用的本地静态安全审计与人工复核工具。
 
-**当前状态：规划与说明文档阶段。** 尚无可安装 Skill、扫描器、CLI、工具适配器或自动化安全门禁。
+**当前版本：0.1.0，早期 Alpha。** 已有可运行 CLI 和 Skill；它实现了[完整规划](docs/requirements.md)中的有限子集，不能用于宣称网站已全面安全或通过认证。
 
-功能正常，不代表安全。例如，六位数验证码登录功能即使正常工作，若服务端缺少有效的尝试限制，仍可能存在在线猜测风险。
+## 已实现
 
-## 规划范围
+- 有界、只读的项目发现；文档和框架线索不会被当作安全控制已生效。
+- 6 项内置窄范围检查：Python shell/eval/TLS/debug 调用、凭据形态文本、根 Node 锁文件存在性。
+- Gitleaks、Semgrep 适配器：显式启用、临时快照、项目自有配置。
+- OTP/MFA、对象权限、会话和 API 资源控制的 4 项结构化复核任务。
+- JSON、Markdown、惰性 HTML、SARIF、证据、覆盖率、修复建议和基线比较。
+- 严格 JSON 契约、保守门禁、到期豁免记录与稳定退出码。
 
-覆盖身份认证、OTP/MFA、访问控制、会话、API、注入、密钥、依赖、基础设施等 Web 安全边界。通过代码、配置和获授权的运行证据支持结论，区分已确认问题、潜在风险和未验证事项。
+## 运行
 
-可选 SEO/GEO 评估将单独提供搜索可见性与可信内容建议，以争取 SERP 排名、点击率及 AI 引用机会；不承诺特定排名、点击率或推荐结果。
+需要 Python 3.11+，建议使用独立环境。在仓库目录执行：
 
-## 项目文档
+```text
+python -m pip install -c requirements-dev.lock .
+web-security-audit doctor
+web-security-audit audit --path /项目路径 --offline --output /已存在父目录/新的报告目录
+```
 
-- [需求与验收规范](docs/requirements.md)
-- [总体架构](docs/architecture.md) · [17 类审计覆盖范围](docs/coverage-matrix.md)
-- [审计方法与证据](docs/audit-methodology.md) · [验证码与 MFA 专项](docs/otp-security.md)
-- [安全执行模型](docs/safety-model.md) · [规则与报告契约](docs/rules-and-reports.md)
-- [Skill 与安装设计](docs/skill-design.md) · [CLI 与 CI 设计](docs/cli-and-ci-design.md)
-- [标准与来源目录](docs/standards-and-sources.md) · [SEO/GEO 策略](docs/seo-geo-strategy.md)
-- [路线图](ROADMAP.md) · [当前局限](docs/limitations.md)
-- [贡献指南](CONTRIBUTING.md) · [安全问题报告](SECURITY.md)
+报告目录必须位于被审计项目之外，且尚不存在。默认复核任务缺少运行证据时返回退出码 2，表示审计不完整；源码可疑线索标为 POTENTIAL，不直接确认为漏洞。
 
-仅用于自有或明确授权的系统。自动化审计不能证明系统不存在漏洞，也不能替代完整的专业安全评估。
+外部工具按需安装并显式授权执行；工具不会自动安装扫描器。主动网络测试始终拒绝。详见[使用](docs/usage.md)、[安装](docs/installation.md)、[实现范围](docs/implementation-status.md)和[局限](docs/limitations.md)。
 
-## 许可证
+## Skill 与开发
 
-Copyright 2026 QQ595332727。采用 [Apache License 2.0](LICENSE)，第三方引用边界见 [NOTICE](NOTICE)。
+[SKILL.md](SKILL.md) 可配合仓库完整资源在 Codex、Claude Code 中使用，安装方法见[指南](docs/installation.md)。安装 Python 包不会自动注册 Skill。
+
+开发检查：安装 requirements-dev.lock，执行 unittest、Ruff 和 scripts/check_project.py。参见 [CI](https://github.com/QQ595332727/web-security-audit-skill/actions) 和[测试说明](docs/testing-and-acceptance.md)。
+
+[架构](docs/architecture.md) · [17 类目标范围](docs/coverage-matrix.md) · [审计方法](docs/audit-methodology.md) · [安全模型](docs/safety-model.md) · [来源](docs/standards-and-sources.md) · [路线图](ROADMAP.md) · [SEO/GEO 策略](docs/seo-geo-strategy.md)
+
+仅用于自有或明确授权的系统。自动审计无法证明不存在漏洞，不能替代专业安全评估。
+
+Copyright 2026 QQ595332727。采用 [Apache-2.0](LICENSE)，第三方条款见 [NOTICE](NOTICE)。

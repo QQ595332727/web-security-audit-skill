@@ -11,11 +11,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "INPUT-EMAIL-GMAIL-001",
@@ -25,11 +25,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "AUTH-PASSWORD-001",
@@ -39,11 +39,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "AUTH-SESSION-001",
@@ -53,11 +53,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "AUTH-OTP-001",
@@ -67,11 +67,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "AUTH-VERIFY-001",
@@ -81,11 +81,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "AUTHZ-SERVER-001",
@@ -95,11 +95,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "RATE-LIMIT-001",
@@ -109,11 +109,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "SEC-SECRET-001",
@@ -123,11 +123,14 @@
       "applicability": "applicable",
       "compliance": "manual-review",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "src/web_security_audit/safety.py",
+        "src/web_security_audit/runner.py",
+        "src/web_security_audit/common.py",
+        "tests/test_audit.py",
+        "tests/test_adapters.py",
+        "docs/implementation-status.md"
       ],
-      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+      "reviewReason": "Local implementation and behavioral tests provide scoped evidence. Full history, client behavior and independent production/runtime assurance are not claimed; platform skips and CI results remain explicit."
     },
     {
       "id": "SEC-UPLOAD-001",
@@ -137,11 +140,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "DB-MIGRATION-001",
@@ -151,11 +154,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "DB-RLS-001",
@@ -165,11 +168,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "API-IDEMPOTENCY-001",
@@ -179,11 +182,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "API-ASYNC-001",
@@ -193,11 +196,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "ERR-PROBLEM-001",
@@ -207,11 +210,11 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     },
     {
       "id": "LOG-REDACT-001",
@@ -221,11 +224,14 @@
       "applicability": "applicable",
       "compliance": "manual-review",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "src/web_security_audit/safety.py",
+        "src/web_security_audit/runner.py",
+        "src/web_security_audit/common.py",
+        "tests/test_audit.py",
+        "tests/test_adapters.py",
+        "docs/implementation-status.md"
       ],
-      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+      "reviewReason": "Local implementation and behavioral tests provide scoped evidence. Full history, client behavior and independent production/runtime assurance are not claimed; platform skips and CI results remain explicit."
     },
     {
       "id": "TEST-BOUNDARY-001",
@@ -235,25 +241,31 @@
       "applicability": "applicable",
       "compliance": "manual-review",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "src/web_security_audit/safety.py",
+        "src/web_security_audit/runner.py",
+        "src/web_security_audit/common.py",
+        "tests/test_audit.py",
+        "tests/test_adapters.py",
+        "docs/implementation-status.md"
       ],
-      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+      "reviewReason": "Local implementation and behavioral tests provide scoped evidence. Full history, client behavior and independent production/runtime assurance are not claimed; platform skips and CI results remain explicit."
     },
     {
       "id": "DEPLOY-EVIDENCE-001",
       "name": "分层交付证据",
       "level": "MUST",
       "severity": "high",
-      "applicability": "not_applicable",
-      "compliance": "not-applicable",
+      "applicability": "applicable",
+      "compliance": "manual-review",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "src/web_security_audit/safety.py",
+        "src/web_security_audit/runner.py",
+        "src/web_security_audit/common.py",
+        "tests/test_audit.py",
+        "tests/test_adapters.py",
+        "docs/implementation-status.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "Local implementation and behavioral tests provide scoped evidence. Full history, client behavior and independent production/runtime assurance are not claimed; platform skips and CI results remain explicit."
     },
     {
       "id": "CF-STATIC-001",
@@ -263,14 +275,14 @@
       "applicability": "not_applicable",
       "compliance": "not-applicable",
       "evidence": [
-        "README.md: planning and documentation only",
-        "docs/limitations.md: no executable audit implementation",
-        "docs/architecture.md: future components are explicitly labeled"
+        "pyproject.toml",
+        "src/web_security_audit/cli.py",
+        "docs/limitations.md"
       ],
-      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+      "reviewReason": "This implementation is a local CLI without an application server, user authentication, database, public/paid endpoints or cloud deployment. Audit-target features in documentation do not make them server capabilities of the tool."
     }
   ],
   "auditedAt": "2026-12-11T07:09:34.946Z",
-  "reviewScope": "Documentation-only snapshot; reviewed applicability, no application security audit",
-  "sourceBaseCommit": "6637c91a0976d53ee3ad2e7e21c768bc61fe475a"
+  "reviewScope": "0.1.0 local static CLI, Skill, safety boundaries and source delivery; no audited production target",
+  "sourceBaseCommit": "f12ad43771540820eddd296b04d4734d98e05883"
 }

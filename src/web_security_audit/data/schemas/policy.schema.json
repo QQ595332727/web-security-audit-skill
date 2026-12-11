@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Web Security Audit policy 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "level": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "block_severities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "CRITICAL",
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          "INFO"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 5
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_files": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_entries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50000
+        },
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 4194304
+        },
+        "max_total_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 67108864
+        },
+        "max_seconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "tool_timeout": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "tool_output_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 4194304
+        },
+        "max_findings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "max_files",
+        "max_entries",
+        "max_file_bytes",
+        "max_total_bytes",
+        "max_seconds",
+        "max_depth",
+        "tool_timeout",
+        "tool_output_bytes",
+        "max_findings"
+      ],
+      "additionalProperties": false
+    },
+    "exemptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^F-[a-f0-9]{20}$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "approved_by": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "compensating_controls": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "finding_id",
+          "reason",
+          "approved_by",
+          "expires_at",
+          "compensating_controls"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "schema_version",
+    "level",
+    "block_severities",
+    "limits",
+    "exemptions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+rules:
+  - id: wsa-python-eval
+    languages: [python]
+    severity: WARNING
+    message: Review dynamic evaluation input and reachability.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: wsa-python-shell
+    languages: [python]
+    severity: WARNING
+    message: Review explicit shell execution and input trust.
+    pattern: subprocess.$FUNC(..., shell=True, ...)

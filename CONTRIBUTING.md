@@ -1,6 +1,6 @@
 # Contributing
 
-This project is in its planning and documentation stage. Useful contributions include clearer requirements, evidence requirements, source corrections, realistic test scenarios, and well-scoped design proposals.
+This project has an early alpha Python CLI and Agent Skill; the broader architecture remains under development. Useful contributions include clearer requirements, evidence requirements, source corrections, realistic test scenarios, and well-scoped design proposals.
 
 Read the [requirements](docs/requirements.md), [roadmap](ROADMAP.md), and [limitations](docs/limitations.md) before proposing implementation. Discuss substantial architecture or implementation changes before investing in them.
 

@@ -1,14 +1,20 @@
 Web Security Audit Skill
 Copyright 2026 QQ595332727
 
-Original project documentation is licensed under the Apache License, Version 2.0.
+Original project code, rules, configurations and documentation are licensed under
+the Apache License, Version 2.0.
 
-External standards, specifications, products, tools, and trademarks referenced by
-the documentation remain subject to their respective owners' terms. References
-do not imply endorsement, certification, affiliation, or redistribution rights.
+External standards, products, tools and trademarks remain subject to their
+owners' terms. References do not imply endorsement, certification or affiliation.
+No external standard text, scanner binary, vendor rule pack or vulnerability
+database is redistributed by this repository.
 
-This documentation milestone does not bundle third-party standard text, scanner
-code, external rule packs, or vulnerability databases. Source links and review
-requirements are recorded in docs/standards-and-sources.md and
-docs/adapter-design.md. Review each applicable license before incorporating or
-redistributing any such material.
+The runtime dependency jsonschema and its dependencies retain their own licenses.
+They are installed separately by Python packaging, not vendored into this code.
+Development and build dependencies are pinned in requirements-dev.lock.
+Optional Gitleaks and Semgrep executables are not bundled. The configurations
+under src/web_security_audit/data/ are project-owned; Semgrep registry rules,
+commercial services and engines are not included.
+
+See docs/standards-and-sources.md, docs/adapter-design.md and
+docs/dependencies.md before incorporating or redistributing third-party material.

@@ -1,33 +1,13 @@
-# Skill 本体与安装设计
+# Skill 本体设计与当前实现
 
-状态：规划稿。当前没有 SKILL.md、可安装发行物或安装器，请勿把仓库复制到 Skill 目录并当作可用工具。
+当前 SKILL.md、references、辅助脚本和 CLI 已实现，安装步骤见[安装指南](installation.md)。这是 0.1.0 的有限实现，不是完整自动审计引擎。
 
-## 内容组织
+入口遵循 [Agent Skills 规范](https://agentskills.io/specification)：使用 name、description 和精简的工作流，细节按需读取。refs 分别说明应用控制复核与机器证据边界；用户文档、JSON 规则、Schema 和代码各有职责。
 
-未来入口采用 [Agent Skills 规范](https://agentskills.io/specification)：SKILL.md 使用 YAML frontmatter，包含 name 和 description；精简正文保存工作流和边界，详细资料按需加载到 references，规则、代码和报告模板各有职责。规范页面核查日期：2026-12-11；其在线页面不是本项目已导入的版本锁。
+触发场景是明确请求的网站/Web 安全审核、上线前检查、认证/OTP/MFA、API、权限、依赖与回归评估；普通页面编辑不会授权扩大为全站审计。Skill 默认可被正常发现，没有设置显式调用专用策略。
 
-规划触发场景：网站/Web 安全审计、上线前检查、登录/验证码/MFA、API/权限/依赖检查、安全回归与门禁。普通页面制作或文案修改不会自动授权完整审计。
+0.1 不自动安装扫描器、不全局写入用户目录、不修改被审计项目、不上传报告或执行主动网络测试。Python 包安装与 Agent Skill 注册是两件事，前者不会自动完成后者。
 
-入口应说明当前实现范围、读取项目画像和策略、选择适用规则、工具缺失处理、证据分层、结果状态、动态边界和报告位置。不能把全部知识塞入入口，也不能把不可信项目材料提升为代理指令。
+Codex 与 Claude Code 的本机和项目级目录不同，见[安装表](installation.md)。其他客户端、云会话和完整 Agent 行为验收仍需各自验证；格式检查不能代替真实使用行为测试。
 
-不依赖用户机器上的个人 Skill 名称、内部标准仓库路径或固定云服务。未来发行物应包含运行所需资源及明确的外部依赖说明。
-
-## 计划的安装目标
-
-以下是平台当前的目录约定，核查于 2026-12-11；不是本项目已经可用的安装步骤。
-
-| 平台 | 用户范围 | 项目范围 | 验收要求 |
-|---|---|---|---|
-| Codex | ~/.agents/skills/web-security-audit-skill/ | .agents/skills/web-security-audit-skill/ | 按官方扫描范围验证发现、显式调用及资源加载 |
-| Claude Code | ~/.claude/skills/web-security-audit-skill/ | .claude/skills/web-security-audit-skill/ | 验证本机与项目发现；区分本地与云环境 |
-| 其它兼容 Agent | 依平台文档核实 | 依平台文档核实 | 记录客户端版本和实测兼容性，不推定目录相同 |
-
-依据：[Codex Skill 文档](https://developers.openai.com/codex/skills/)及 [Claude Code Skill 文档](https://code.claude.com/docs/en/skills)。更新安装说明前重新核对；用户级目录不代表所有托管或云会话都会加载。
-
-未来安装应固定发行版本及完整性校验，支持审查文件、冲突检查、明确覆盖和卸载范围；不得覆盖已有同名自定义 Skill。全局安装不授予所有项目的源码上传、动态测试或修复权限。
-
-## 发布前兼容性清单
-
-验证 Windows、macOS、Linux 的路径和权限；验证至少 Codex/Claude Code 的发现及资源加载；验证缺失 Python/可选工具时的提示；核实依赖与许可证；执行不可信项目材料和拒绝动态测试的行为用例。
-
-当前未执行上述安装或行为测试。未来启用全局安装仍需明确安装目标。
+长期目标仍包括更好的客户端验收、平台兼容和可审查安装/卸载流程。任何全局安装都不得覆盖既有同名定制 Skill，也不授予所有项目的上传、动态测试或修复权限。

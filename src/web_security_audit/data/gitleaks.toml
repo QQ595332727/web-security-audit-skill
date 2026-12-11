@@ -1,0 +1,3 @@
+title = "Web Security Audit local snapshot"
+[extend]
+useDefault = true

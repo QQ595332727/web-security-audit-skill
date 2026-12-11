@@ -1,6 +1,6 @@
 # 总体架构
 
-状态：规划稿。以下组件、路径及技术选择尚未实现。
+状态：长期目标架构。0.1.0 已实现核心子集，组件职责不等于全部能力完成，详见[实现状态](implementation-status.md)。
 
 ## 分层和数据流
 
@@ -56,7 +56,7 @@ flowchart TD
 | docs/ | 维护者与使用者说明 |
 | .github/ | 将来审查通过的 CI 和协作模板 |
 
-当前仓库仅有文档及工程标准接入元数据，不预先创建上述运行目录或空占位文件。
+当前实现采用职责清晰的扁平模块：discovery.py、detectors.py、adapters.py、runner.py、safety.py、engine.py、reporting.py、common.py 与 cli.py；规则、策略、Schema 位于包内 data。上表目录是长期结构，不要求创建空占位。
 
 ## 关键设计决策
 

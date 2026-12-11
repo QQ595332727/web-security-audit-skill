@@ -1,0 +1,217 @@
+[
+  {
+    "id": "AUTH-OTP-001",
+    "version": "1.0.0",
+    "title": "OTP/MFA server-side attempt control",
+    "module": "otp",
+    "mode": "manual",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Account/flow scoping, effective call chain, atomic distributed state and authorized runtime boundaries",
+    "required_evidence": [
+      "real_entry_point",
+      "control_call_chain",
+      "authorized_runtime_result"
+    ],
+    "remediation": "Trace verification, resend, recovery and alternate entries; review shared counters, one-time consumption and bounded isolated tests.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4226",
+      "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+    ],
+    "standard_mappings": []
+  },
+  {
+    "id": "AUTHZ-OBJECT-001",
+    "version": "1.0.0",
+    "title": "Server-side ownership and tenant authorization",
+    "module": "authorization",
+    "mode": "manual",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Object, field and tenant decisions for all relevant entry points",
+    "required_evidence": [
+      "real_entry_point",
+      "control_call_chain",
+      "authorized_runtime_result"
+    ],
+    "remediation": "Trace server-side authorization and verify synthetic anonymous, owner, other-user and administrator cases.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "SESSION-VALIDATION-001",
+    "version": "1.0.0",
+    "title": "Session and token lifecycle evidence",
+    "module": "session",
+    "mode": "manual",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Actual verification, expiry, revocation, logout and alternate flows",
+    "required_evidence": [
+      "real_entry_point",
+      "control_call_chain",
+      "authorized_runtime_result"
+    ],
+    "remediation": "Verify token/session decisions in the real call chain and authorized runtime; frontend visibility is not evidence.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "API-RESOURCE-001",
+    "version": "1.0.0",
+    "title": "API resource controls and deployment evidence",
+    "module": "api",
+    "mode": "manual",
+    "severity": "MEDIUM",
+    "origin": "project_policy",
+    "scope": "Applicable endpoint budgets, payload/complexity bounds and deployment behavior",
+    "required_evidence": [
+      "real_entry_point",
+      "control_call_chain",
+      "authorized_runtime_result"
+    ],
+    "remediation": "Verify actual endpoints, shared resource budgets, failure behavior and deployed configuration.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "PY-SHELL-001",
+    "version": "1.0.0",
+    "title": "Python explicit shell=True call sites",
+    "module": "injection",
+    "mode": "builtin",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Syntactic Python call sites explicitly requesting a shell; reachability and input trust remain unverified",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Use argument arrays and avoid interpreting untrusted input as shell syntax.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "PY-EVAL-001",
+    "version": "1.0.0",
+    "title": "Python eval/exec call sites",
+    "module": "injection",
+    "mode": "builtin",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Syntactic Python eval/exec calls; no data-flow or reachability proof",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Replace dynamic evaluation with structured parsing and validate the real data flow.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "PY-TLS-001",
+    "version": "1.0.0",
+    "title": "Python explicit disabled TLS verification",
+    "module": "cryptography",
+    "mode": "builtin",
+    "severity": "MEDIUM",
+    "origin": "project_policy",
+    "scope": "Explicit verify=False or CERT_NONE/unchecked SSL context call sites",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Preserve certificate and hostname verification; verify actual library and deployed behavior.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "PY-DEBUG-001",
+    "version": "1.0.0",
+    "title": "Python explicit debug=True call sites",
+    "module": "infrastructure",
+    "mode": "builtin",
+    "severity": "MEDIUM",
+    "origin": "project_policy",
+    "scope": "Syntactic debug=True calls; deployment and exposure remain unverified",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Disable exposed debug behavior and confirm the production configuration separately.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "SEC-SECRETS-001",
+    "version": "1.0.0",
+    "title": "Recognized credential-shaped text in bounded UTF-8 files",
+    "module": "secrets",
+    "mode": "builtin",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Recognized token/PEM-shaped patterns only; no credential validation, binary or history guarantee",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Review the source privately; revoke real exposed credentials, remove them safely and check history.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "DEP-LOCK-001",
+    "version": "1.0.0",
+    "title": "Node manifest and root lockfile presence",
+    "module": "supply-chain",
+    "mode": "builtin",
+    "severity": "LOW",
+    "origin": "project_policy",
+    "scope": "Root package.json dependency declarations and root supported lockfile presence only; not CVE or integrity assessment",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Use and review an appropriate lockfile; separately assess versions, integrity and known vulnerabilities.",
+    "references": [],
+    "standard_mappings": []
+  },
+  {
+    "id": "TOOL-GITLEAKS-001",
+    "version": "1.0.0",
+    "title": "Gitleaks bounded snapshot observations",
+    "module": "secrets",
+    "mode": "adapter",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Explicit local directory scan of a sanitized temporary source snapshot; no Git history",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Privately verify reported credential-shaped values; never print or validate real credentials online.",
+    "references": [
+      "https://github.com/gitleaks/gitleaks"
+    ],
+    "standard_mappings": []
+  },
+  {
+    "id": "TOOL-SEMGREP-001",
+    "version": "1.0.0",
+    "title": "Semgrep project-owned Python rules",
+    "module": "injection",
+    "mode": "adapter",
+    "severity": "HIGH",
+    "origin": "project_policy",
+    "scope": "Explicit Semgrep scan using bundled project-owned rules on a temporary snapshot",
+    "required_evidence": [
+      "bounded_inventory",
+      "detector_result"
+    ],
+    "remediation": "Trace each syntactic observation to real inputs and entry points before confirming impact.",
+    "references": [
+      "https://semgrep.dev/docs/cli-reference"
+    ],
+    "standard_mappings": []
+  }
+]

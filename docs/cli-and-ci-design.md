@@ -1,6 +1,6 @@
 # CLI 与 CI/CD 设计
 
-状态：接口提案；当前没有对应命令或工作流，以下命令不能在本项目中运行。
+状态：长期接口设计。0.1.0 已实现主要命令及 CI，真实参数与安全行为以[使用指南](usage.md)为准；本页保留后续目标，不作为未实现选项的运行承诺。
 
 ## 规划命令
 
@@ -11,10 +11,10 @@
 | web-security-audit audit --path . --level L2 | 执行获授权范围内的审计 |
 | web-security-audit audit --path . --module otp | 选择专项模块 |
 | web-security-audit report | 从本轮证据生成报告 |
-| web-security-audit verify --finding AUTH-OTP-001 | 组织指定规则/发现的复验 |
+| web-security-audit verify --baseline REPORT --finding F-ID | 组织指定规则/发现的复验 |
 | web-security-audit gate | 按有效策略计算门禁 |
 
-AUTH-OTP-001 在本提案中是规则标识；实际 CLI 应分别定义规则与发现标识，消除参数歧义，才冻结接口。
+AUTH-OTP-001 是规则标识；实际 --finding 只接受基线中的 F- 前缀发现标识，不接受规则 ID。
 
 规划公共参数：JSON、非交互/CI、离线、模块/规则选择、策略、输出目录、时限、工具、日志和计划预览。动态执行使用单独的授权配置及明确启用参数，不能因传入 URL 而默认开启。
 
@@ -38,10 +38,10 @@ AUTH-OTP-001 在本提案中是规则标识；实际 CLI 应分别定义规则�
 
 ## CI 规划
 
-计划覆盖 PR、主分支、发布前、定期依赖审查、SARIF、基线差异和回归；当前不创建活跃工作流或自动排程。
+计划覆盖 PR、主分支、发布前、定期依赖审查、SARIF、基线差异和回归；当前已有 push/PR 的最小权限验证工作流，不创建定时任务或生产审计排程。
 
 工作流采用最小权限、固定且核实的第三方 Action 修订、不可信 PR 与高权限令牌分离。不得用 pull_request_target 直接运行未信任 PR 代码并提供密钥。审计产物脱敏后才允许上传，明确访问范围和保留时间。
 
 历史基线应关联规则/工具/策略版本和仓库修订，分别展示新增、存量、已修复和重新出现的问题。基线不能静默隐藏 HIGH/CRITICAL 或把历史风险自动豁免。
 
-GitHub Release、签名/来源、SBOM 和可选 Python 包发布属于未来发布验收；当前不创建 tag、Release 或 PyPI 发布。
+GitHub Release、签名/来源、SBOM 和可选 Python 包发布属于未来发布验收；本轮不创建 tag、Release 或 PyPI 发布。

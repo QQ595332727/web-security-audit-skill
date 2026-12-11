@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Web Security Audit finding 1.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^F-[a-f0-9]{20}$"
+    },
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "maxLength": 100
+    },
+    "rule_version": {
+      "const": "1.0.0"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "module": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "POTENTIAL",
+        "UNVERIFIED",
+        "NOT_APPLICABLE",
+        "ERROR",
+        "EXEMPTED"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "execution": {
+      "enum": [
+        "COMPLETED",
+        "NOT_STARTED",
+        "ERROR"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "maxItems": 10000
+    },
+    "remediation": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path",
+          "line"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1000
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "kind": {
+            "enum": [
+              "inventory",
+              "static",
+              "configuration",
+              "tool"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "line",
+          "source_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1000
+    },
+    "tool": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "original_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PASS",
+        "FAIL",
+        "POTENTIAL",
+        "UNVERIFIED",
+        "NOT_APPLICABLE",
+        "ERROR",
+        "EXEMPTED",
+        null
+      ]
+    },
+    "exemption": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "finding_id": {
+              "type": "string",
+              "pattern": "^F-[a-f0-9]{20}$"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "approved_by": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "compensating_controls": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "finding_id",
+            "reason",
+            "approved_by",
+            "expires_at",
+            "compensating_controls"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "rule_id",
+    "rule_version",
+    "title",
+    "module",
+    "status",
+    "severity",
+    "confidence",
+    "execution",
+    "message",
+    "missing_evidence",
+    "remediation",
+    "locations",
+    "evidence",
+    "tool",
+    "original_status",
+    "exemption"
+  ],
+  "additionalProperties": false
+}

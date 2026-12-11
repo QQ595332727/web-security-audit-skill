@@ -1,9 +1,9 @@
-# Documentation-stage transition plan
+# Incremental implementation plan
 
-Current scope is planning and explanatory documents only. No runtime remediation, database migration, authentication replacement or production deployment is authorized by this milestone.
+0.1.0 implements the explicitly requested first runnable CLI/Skill. Preserve all safety invariants and the exact Engineering Standards lock.
 
-1. Preserve the reviewed documentation-only profile and the always-applicable manual-review items.
-2. Before adding implementation, obtain the intended feature scope, establish a real checkout, rediscover capabilities from implementation evidence, and refresh the baseline without replacing reviewed evidence silently.
-3. Read the locked rules and project configuration. Define isolated tests and actual source/tool/runtime versions. Unknown evidence remains unknown.
-4. Use the project roadmap and acceptance plan to implement and verify a scoped batch. Keep compatibility and release evidence explicit.
-5. Review source/tool licenses, credentials, runtime safety and publication targets before an installable release. No software package is released by this documentation change.
+1. Retain local file/process/report boundary tests and explicit unknown/error states.
+2. Review actual Linux/Windows CI and optional scanner results before increasing compatibility claims.
+3. Add deeper application evidence, additional languages and tools as separately tested scoped changes, following ROADMAP.md.
+4. Do not infer authentication/database capabilities from planned audit domains. Do not use manual risk exemptions or baseline deletion to manufacture a pass.
+5. Before any distribution to a registry or deployment, review provenance, third-party notices, secrets, client behavior and the explicit publication target. Current source delivery does not authorize PyPI or production deployment.

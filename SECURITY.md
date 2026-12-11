@@ -2,18 +2,16 @@
 
 ## Current status
 
-This repository contains planning documents, not a released security auditing application. No software versions are currently supported, and this documentation does not authorize testing any external system.
+Version 0.1.0 is an early alpha source implementation. No production-security guarantee, published support window, response-time commitment, bounty program or safe-harbor agreement is provided.
+
+The CLI performs bounded local static checks. It refuses active network targets, does not automatically repair source or install tools, and does not authorize testing external systems. External scanners are trusted executables, not a complete OS/network sandbox; see [limitations](docs/limitations.md).
 
 ## Reporting a sensitive issue
 
-Do not post working exploits, credentials, private project information, or sensitive evidence in a public issue or pull request.
+Do not post working exploits, credentials, private project information or sensitive evidence in a public issue or pull request.
 
-If GitHub displays a private **Report a vulnerability** option for this repository, use that channel. Its availability has not been verified as part of this documentation milestone. Otherwise, open a public issue containing only a request for a private contact channel, without vulnerability details, and wait for the maintainer to provide one.
+If GitHub displays a private **Report a vulnerability** option for this repository, use it. Its availability is not asserted by this policy. Otherwise, open a public issue containing only a request for a private contact channel, without vulnerability details, and wait for the maintainer to provide one.
 
-Once a private channel is agreed, share a minimal description, affected revision, sanitized reproduction, impact, and any relevant safety limits. Use synthetic data and avoid testing live third-party or production systems.
+Once a private channel is agreed, share the affected revision, a minimal sanitized reproduction, impact and safety constraints. Use synthetic data, not live third-party systems or real credentials.
 
-There is no published response-time commitment, bounty program, or safe-harbor agreement. A report is not permission to expand testing or publish sensitive material.
-
-## Future implementation requirements
-
-Before a release, verify the disclosure channel and support policy, audit the tool's command/path/network boundaries and evidence handling, and document remaining risks. See the [safety model](docs/safety-model.md) and [test plan](docs/testing-and-acceptance.md).
+A report is not permission to expand testing or publish sensitive material. Security review should include the tool's command/path/process/output boundaries and dependency provenance, with evidence tied to an actual revision and environment.
