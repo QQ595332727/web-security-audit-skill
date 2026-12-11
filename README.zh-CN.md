@@ -2,25 +2,31 @@
 
 [English](README.md) | 简体中文
 
-面向 AI 编程代理、证据驱动、可跨项目复用的 Web 安全审计工具。
+面向 AI 编程代理、证据驱动、支持全局安装与跨项目复用的 Web 安全审计项目。
 
-## 项目状态
+**当前状态：规划与说明文档阶段。** 尚无可安装 Skill、扫描器、CLI、工具适配器或自动化安全门禁。
 
-**规划阶段。** 当前仓库仅包含项目说明，尚未实现审计工具，功能范围和接口仍待确定。
+功能正常，不代表安全。例如，六位数验证码登录功能即使正常工作，若服务端缺少有效的尝试限制，仍可能存在在线猜测风险。
 
-## 规划方向
+## 规划范围
 
-- 提供可复用的审计流程，适配各项目的技术栈与授权范围。
-- 使用代码位置、配置细节和可复现的运行证据支持审计发现。
-- 明确区分已确认的问题、假设和未经验证的风险。
-- 输出包含严重程度、证据、影响和修复建议的可执行报告。
+覆盖身份认证、OTP/MFA、访问控制、会话、API、注入、密钥、依赖、基础设施等 Web 安全边界。通过代码、配置和获授权的运行证据支持结论，区分已确认问题、潜在风险和未验证事项。
 
-计划覆盖身份认证、访问控制、输入处理、数据保护、密钥、依赖和部署配置等领域。
+可选 SEO/GEO 评估将单独提供搜索可见性与可信内容建议，以争取 SERP 排名、点击率及 AI 引用机会；不承诺特定排名、点击率或推荐结果。
 
-## 预期流程
+## 项目文档
 
-确定范围 → 检查代码与配置 → 验证问题 → 报告证据与修复建议。
+- [需求与验收规范](docs/requirements.md)
+- [总体架构](docs/architecture.md) · [17 类审计覆盖范围](docs/coverage-matrix.md)
+- [审计方法与证据](docs/audit-methodology.md) · [验证码与 MFA 专项](docs/otp-security.md)
+- [安全执行模型](docs/safety-model.md) · [规则与报告契约](docs/rules-and-reports.md)
+- [Skill 与安装设计](docs/skill-design.md) · [CLI 与 CI 设计](docs/cli-and-ci-design.md)
+- [标准与来源目录](docs/standards-and-sources.md) · [SEO/GEO 策略](docs/seo-geo-strategy.md)
+- [路线图](ROADMAP.md) · [当前局限](docs/limitations.md)
+- [贡献指南](CONTRIBUTING.md) · [安全问题报告](SECURITY.md)
+
+仅用于自有或明确授权的系统。自动化审计不能证明系统不存在漏洞，也不能替代完整的专业安全评估。
 
 ## 许可证
 
-Copyright 2026 QQ595332727。采用 [Apache License 2.0](LICENSE)。
+Copyright 2026 QQ595332727。采用 [Apache License 2.0](LICENSE)，第三方引用边界见 [NOTICE](NOTICE)。

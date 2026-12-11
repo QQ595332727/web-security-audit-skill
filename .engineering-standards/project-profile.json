@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": ".",
+  "stacks": [],
+  "capabilities": [
+    "always"
+  ],
+  "modules": [],
+  "stage": "documentation-only planning snapshot",
+  "deploymentStatus": "No executable application or deployment is included in the reviewed scope.",
+  "discovered": {
+    "agents": [
+      "AGENTS.md"
+    ],
+    "skills": [],
+    "docs": [
+      ".engineering-standards/migration-plan.md",
+      ".engineering-standards/reports/onboarding-audit.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "README.zh-CN.md",
+      "ROADMAP.md",
+      "SECURITY.md",
+      "docs/adapter-design.md",
+      "docs/architecture.md",
+      "docs/audit-methodology.md",
+      "docs/cli-and-ci-design.md",
+      "docs/coverage-matrix.md",
+      "docs/limitations.md",
+      "docs/otp-security.md",
+      "docs/requirements.md",
+      "docs/rules-and-reports.md",
+      "docs/safety-model.md",
+      "docs/seo-geo-strategy.md",
+      "docs/skill-design.md",
+      "docs/standards-and-sources.md",
+      "docs/testing-and-acceptance.md"
+    ],
+    "tests": [],
+    "configs": [
+      ".engineering-standards/project-config.yaml",
+      ".engineering-standards/standards-lock.yaml"
+    ]
+  },
+  "git": {
+    "isRepository": false,
+    "branch": null,
+    "head": null,
+    "dirty": null,
+    "remotes": [],
+    "recentCommits": []
+  },
+  "sourceRepository": {
+    "url": "https://github.com/QQ595332727/web-security-audit-skill",
+    "branch": "main",
+    "baseCommit": "6637c91a0976d53ee3ad2e7e21c768bc61fe475a",
+    "acquisition": "GitHub MCP snapshot; no local Git checkout"
+  },
+  "reviewNotes": [
+    "The initial keyword classifier inferred authentication, authorization and async-job capabilities from README planning text.",
+    "Manual scope review supersedes those candidates: no application source, routes, database, runtime configuration or executable tests exist in this milestone.",
+    "Not applicable means absent from this documentation-only scope, not secure in a target Web application."
+  ]
+}

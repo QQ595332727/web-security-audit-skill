@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "standardsVersion": "0.3.0",
+  "standardsCommit": "698b625ec90bef676645932528c6139df1221229",
+  "rules": [
+    {
+      "id": "INPUT-EMAIL-001",
+      "name": "一致的邮箱账号匹配",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "INPUT-EMAIL-GMAIL-001",
+      "name": "Gmail 别名规范化",
+      "level": "DEFAULT",
+      "severity": "normal",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "AUTH-PASSWORD-001",
+      "name": "密码验证与恢复边界",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "AUTH-SESSION-001",
+      "name": "会话生命周期与真实失效",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "AUTH-OTP-001",
+      "name": "一次性验证码挑战",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "AUTH-VERIFY-001",
+      "name": "低熵验证挑战服务端失败次数限制",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "AUTHZ-SERVER-001",
+      "name": "服务端授权与对象归属",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "RATE-LIMIT-001",
+      "name": "服务端多维限流",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "SEC-SECRET-001",
+      "name": "密钥与敏感数据边界",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "applicable",
+      "compliance": "manual-review",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+    },
+    {
+      "id": "SEC-UPLOAD-001",
+      "name": "服务端文件上传验证",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "DB-MIGRATION-001",
+      "name": "可追踪数据库迁移",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "DB-RLS-001",
+      "name": "数据库最小权限与行隔离",
+      "level": "MUST",
+      "severity": "critical",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "API-IDEMPOTENCY-001",
+      "name": "有副作用 API 的幂等与事务",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "API-ASYNC-001",
+      "name": "可恢复异步任务",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "ERR-PROBLEM-001",
+      "name": "稳定且不泄密的错误响应",
+      "level": "DEFAULT",
+      "severity": "normal",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "LOG-REDACT-001",
+      "name": "结构化日志与敏感信息脱敏",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "applicable",
+      "compliance": "manual-review",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+    },
+    {
+      "id": "TEST-BOUNDARY-001",
+      "name": "真实安全边界与回归测试",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "applicable",
+      "compliance": "manual-review",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "This always-applicable maintenance requirement is retained without an exception. Documentation checks do not prove full secret/history auditing, runtime redaction, or future executable security-boundary tests."
+    },
+    {
+      "id": "DEPLOY-EVIDENCE-001",
+      "name": "分层交付证据",
+      "level": "MUST",
+      "severity": "high",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    },
+    {
+      "id": "CF-STATIC-001",
+      "name": "Cloudflare 静态资源与动态 Worker 分离",
+      "level": "SHOULD",
+      "severity": "optimization",
+      "applicability": "not_applicable",
+      "compliance": "not-applicable",
+      "evidence": [
+        "README.md: planning and documentation only",
+        "docs/limitations.md: no executable audit implementation",
+        "docs/architecture.md: future components are explicitly labeled"
+      ],
+      "reviewReason": "The runtime capability addressed by this rule is not implemented in the documentation-only repository; reassess before adding executable code."
+    }
+  ],
+  "auditedAt": "2026-12-11T07:09:34.946Z",
+  "reviewScope": "Documentation-only snapshot; reviewed applicability, no application security audit",
+  "sourceBaseCommit": "6637c91a0976d53ee3ad2e7e21c768bc61fe475a"
+}

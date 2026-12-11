@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "web-security-audit-skill",
+    "remediation": "progressive"
+  },
+  "overrides": {},
+  "exceptions": []
+}

@@ -1,0 +1,14 @@
+Web Security Audit Skill
+Copyright 2026 QQ595332727
+
+Original project documentation is licensed under the Apache License, Version 2.0.
+
+External standards, specifications, products, tools, and trademarks referenced by
+the documentation remain subject to their respective owners' terms. References
+do not imply endorsement, certification, affiliation, or redistribution rights.
+
+This documentation milestone does not bundle third-party standard text, scanner
+code, external rule packs, or vulnerability databases. Source links and review
+requirements are recorded in docs/standards-and-sources.md and
+docs/adapter-design.md. Review each applicable license before incorporating or
+redistributing any such material.

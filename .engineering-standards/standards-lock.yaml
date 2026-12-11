@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "standardsVersion": "0.3.0",
+  "standardsCommit": "698b625ec90bef676645932528c6139df1221229",
+  "source": {
+    "kind": "installed-manifest",
+    "repository": "engineering-standards"
+  },
+  "rulesDigest": "3c4563c2742d8efe6976019968a97576b7f7ced9b219900bd963e6b3bd6b81d3",
+  "lockedAt": "2026-12-11T07:09:34.947Z"
+}
