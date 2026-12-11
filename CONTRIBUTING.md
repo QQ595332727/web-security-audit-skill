@@ -6,7 +6,7 @@ Read the [requirements](docs/requirements.md), [roadmap](ROADMAP.md), and [limit
 
 ## Documentation changes
 
-Explain the problem and intended improvement. Keep README.md and README.zh-CN.md consistent, preserve the planning status, and use relative links for repository documents.
+Explain the problem and intended improvement. Keep the default Simplified Chinese README.md, its README.zh-CN.md copy, and README.en.md consistent. Preserve the early-alpha status and use relative links for repository documents.
 
 State whether content describes an implemented capability, a design, or a future acceptance requirement. Cite authoritative sources near factual claims; include the checked version and date where relevant. Do not invent rule identifiers from external standards, test results, support claims, or performance improvements.
 
